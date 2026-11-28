@@ -1,0 +1,156 @@
+$ python demo.py
+
+====================================================================================================
+PHASE 1 - BASELINE: Checkout -> Payment with no delay
+====================================================================================================
+  POST http://127.0.0.1:8002/admin/delay {"seconds": 0} -> HTTP 200 {'delay_seconds': 0.0, 'previous_delay_seconds': 0.0}
+  order-001  HTTP 200     41.6ms  trace_id=0178adad146841d690b94b07c0195be8  payment_id=pay_65428b82ffc7
+  order-002  HTTP 200     64.7ms  trace_id=ad09dc6d3fa549509fd212b0665531bb  payment_id=pay_9395c3449337
+  order-003  HTTP 200     54.7ms  trace_id=00001fefcf1848a091999c166518ead8  payment_id=pay_6d7f83bacad9
+  order-004  HTTP 200     32.7ms  trace_id=3fcc6f71232e46dc8a31c6b01cc1b66a  payment_id=pay_2c567e650c57
+  order-005  HTTP 200     44.3ms  trace_id=ffbe6fb4df87446793c083bbfe44c8fc  payment_id=pay_e7da6ace1a16
+
+  [metrics] checkout: requests=6 success=6 failure=0 error_rate=0.0% | latency avg=48.9ms p95=81.7ms max=81.7ms | last 6: error_rate=0.0% avg=48.9ms p95=81.7ms
+  [metrics] payment : requests=6 success=6 failure=0 error_rate=0.0% | latency avg=40.2ms p95=59.7ms max=59.7ms | last 6: error_rate=0.0% avg=40.2ms p95=59.7ms
+
+  GET /metrics (checkout):
+    {
+      "service": "checkout",
+      "uptime_s": 2.8,
+      "requests_total": 6,
+      "success_total": 6,
+      "failure_total": 0,
+      "error_rate": 0.0,
+      "outcomes": {
+        "success": 6
+      },
+      "latency_ms": {
+        "avg": 48.9,
+        "p50": 43.0,
+        "p95": 81.7,
+        "max": 81.7,
+        "last": 43.0
+      },
+      "recent_window": {
+        "size": 10,
+        "requests": 6,
+        "failures": 0,
+        "error_rate": 0.0,
+        "avg_latency_ms": 48.9,
+        "p95_latency_ms": 81.7
+      }
+    }
+
+====================================================================================================
+PHASE 2 - FAILURE: inject a 5s delay into Payment (longer than the Checkout timeout)
+====================================================================================================
+  POST http://127.0.0.1:8002/admin/delay {"seconds": 5} -> HTTP 200 {'delay_seconds': 5.0, 'previous_delay_seconds': 0.0}
+  (while a checkout is waiting on Payment) GET /health -> HTTP 200 {'status': 'ok', 'service': 'checkout'} in 1.4ms
+  order-006  HTTP 504   2002.6ms  trace_id=5c6b882448e64feb8f81d683833abc53  error=payment_timeout
+  order-007  HTTP 504   2013.3ms  trace_id=5d52fd48ab524df8945c12cffe58ae52  error=payment_timeout
+  order-008  HTTP 504   2003.3ms  trace_id=eaf6bddb7c88462280294b983932968a  error=payment_timeout
+  order-009  HTTP 504   2003.3ms  trace_id=8247f019669346c491d39b26a7c3b56e  error=payment_timeout
+  order-010  HTTP 504   2002.7ms  trace_id=f524f888a27e49e8a0d53e6136ee8a70  error=payment_timeout
+  after 5 timeouts: GET /health -> HTTP 200 {'status': 'ok', 'service': 'checkout'} in 1.4ms  => Checkout is still running
+  waiting 5s so the delayed Payment requests finish and log their outcome...
+
+  [metrics] checkout: requests=11 success=6 failure=5 error_rate=45.5% | latency avg=936.4ms p95=2001.8ms max=2001.8ms | last 10: error_rate=50.0% avg=1021.9ms p95=2001.8ms
+  [metrics] payment : requests=11 success=6 failure=5 error_rate=45.5% | latency avg=2312.7ms p95=5054.7ms max=5054.7ms | last 10: error_rate=50.0% avg=2537.9ms p95=5054.7ms
+
+  GET /metrics (checkout):
+    {
+      "service": "checkout",
+      "uptime_s": 17.8,
+      "requests_total": 11,
+      "success_total": 6,
+      "failure_total": 5,
+      "error_rate": 0.455,
+      "outcomes": {
+        "success": 6,
+        "payment_timeout": 5
+      },
+      "latency_ms": {
+        "avg": 936.4,
+        "p50": 81.7,
+        "p95": 2001.8,
+        "max": 2001.8,
+        "last": 2001.3
+      },
+      "recent_window": {
+        "size": 10,
+        "requests": 10,
+        "failures": 5,
+        "error_rate": 0.5,
+        "avg_latency_ms": 1021.9,
+        "p95_latency_ms": 2001.8
+      }
+    }
+
+====================================================================================================
+TRACE of failed request order-006 (python follow_trace.py 5c6b882448e64feb8f81d683833abc53)
+====================================================================================================
+  trace_id=5c6b882448e64feb8f81d683833abc53  events=9  services=checkout, payment
+  +     0.0ms  checkout INFO    request_received         path=/checkout order_id=order-006 amount=158.11
+  +     0.1ms  checkout INFO    payment_call_started     url=http://127.0.0.1:8002/pay timeout_s=2.0
+  +     1.2ms  payment  INFO    request_received         path=/pay order_id=order-006 amount=158.11 trace_id_propagated=True
+  +     1.3ms  payment  WARNING injected_delay           delay_s=5.0
+  +  2000.7ms  checkout ERROR   payment_call_timeout     timeout_s=2.0 phase=response waited_ms=2000.5 order_id=order-006
+  +  2001.2ms  checkout ERROR   request_completed        status=504 outcome=payment_timeout latency_ms=2001.0
+  +  5052.6ms  payment  INFO    payment_approved         order_id=order-006 payment_id=pay_895019f1c6ec
+  +  5053.0ms  payment  WARNING client_disconnected      note=caller closed the connection before the response was sent
+  +  5053.2ms  payment  ERROR   request_completed        status=200 outcome=client_disconnected latency_ms=5052.1
+
+====================================================================================================
+PHASE 3 - RECOVERY: remove the Payment delay
+====================================================================================================
+  POST http://127.0.0.1:8002/admin/delay {"seconds": 0} -> HTTP 200 {'delay_seconds': 0.0, 'previous_delay_seconds': 5.0}
+  order-011  HTTP 200     38.0ms  trace_id=8efed88543cf42b0bc5d07413677c1ad  payment_id=pay_345f2a72ee08
+  order-012  HTTP 200     47.8ms  trace_id=1c8f1e9a82ba42ee8bc4445089f0aaf7  payment_id=pay_0ccf2af6c6d6
+  order-013  HTTP 200     61.8ms  trace_id=0c31738afe67493eabefe203bc3cbbcc  payment_id=pay_1ae2a1d6aacb
+  order-014  HTTP 200     50.5ms  trace_id=b9426fc222f846f1ba569a1231cef032  payment_id=pay_853fb0b9d47f
+  order-015  HTTP 200     55.2ms  trace_id=99b36ae4981741f5b55a823c49854433  payment_id=pay_aed73ab2c7e3
+  order-016  HTTP 200     45.3ms  trace_id=8e58d46db695490eb5beb7b32cd4bc83  payment_id=pay_be78464c1b3b
+  order-017  HTTP 200     61.9ms  trace_id=e31de1da46854e8db7268cdbfe9b4d34  payment_id=pay_b000bff93071
+  order-018  HTTP 200     64.2ms  trace_id=41a4e4fe3c5646c780d409b71b22bd9f  payment_id=pay_3134d80b2d62
+  order-019  HTTP 200     56.1ms  trace_id=e68659b5b7374198a3c94a0bdd1518b3  payment_id=pay_cd8594f97798
+  order-020  HTTP 200     29.2ms  trace_id=d47bd8aff06146c28e6135998edcce24  payment_id=pay_41d82fb34203
+
+  [metrics] checkout: requests=21 success=16 failure=5 error_rate=23.8% | latency avg=513.6ms p95=2001.6ms max=2001.8ms | last 10: error_rate=0.0% avg=48.6ms p95=60.7ms
+  [metrics] payment : requests=21 success=16 failure=5 error_rate=23.8% | latency avg=1233.3ms p95=5052.1ms max=5054.7ms | last 10: error_rate=0.0% avg=46.0ms p95=59.0ms
+
+  GET /metrics (checkout):
+    {
+      "service": "checkout",
+      "uptime_s": 18.4,
+      "requests_total": 21,
+      "success_total": 16,
+      "failure_total": 5,
+      "error_rate": 0.238,
+      "outcomes": {
+        "success": 16,
+        "payment_timeout": 5
+      },
+      "latency_ms": {
+        "avg": 513.6,
+        "p50": 53.8,
+        "p95": 2001.6,
+        "max": 2001.8,
+        "last": 27.8
+      },
+      "recent_window": {
+        "size": 10,
+        "requests": 10,
+        "failures": 0,
+        "error_rate": 0.0,
+        "avg_latency_ms": 48.6,
+        "p95_latency_ms": 60.7
+      }
+    }
+
+====================================================================================================
+SUMMARY (measured by the demo client)
+====================================================================================================
+  phase      requests failures error rate  avg latency  p95 latency
+  baseline          5        0       0.0%       47.6ms       64.7ms
+  failure           5        5     100.0%     2005.1ms     2013.3ms
+  recovery         10        0       0.0%       51.0ms       64.2ms

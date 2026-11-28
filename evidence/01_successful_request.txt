@@ -1,0 +1,19 @@
+$ curl -i -X POST http://127.0.0.1:8001/checkout -H "Content-Type: application/json" -d '{"order_id":"order-manual","amount":49.99}'
+HTTP/1.0 200 OK
+Server: Module9Lab/1.0 Python/3.15.0
+Date: Sat, 28 Nov 2026 01:05:21 GMT
+Content-Type: application/json
+Content-Length: 153
+X-Trace-Id: c560f3b2aab647aa9c1029c9c3ba046b
+
+{"status": "confirmed", "order_id": "order-manual", "payment_id": "pay_837b9129a5c1", "trace_id": "c560f3b2aab647aa9c1029c9c3ba046b", "latency_ms": 81.7}
+
+$ python follow_trace.py c560f3b2aab647aa9c1029c9c3ba046b
+trace_id=c560f3b2aab647aa9c1029c9c3ba046b  events=7  services=checkout, payment
+  +     0.0ms  checkout INFO    request_received         path=/checkout order_id=order-manual amount=49.99
+  +     0.2ms  checkout INFO    payment_call_started     url=http://127.0.0.1:8002/pay timeout_s=2.0
+  +    21.4ms  payment  INFO    request_received         path=/pay order_id=order-manual amount=49.99 trace_id_propagated=True
+  +    80.6ms  payment  INFO    payment_approved         order_id=order-manual payment_id=pay_837b9129a5c1
+  +    81.1ms  payment  INFO    request_completed        status=200 outcome=approved latency_ms=59.7
+  +    81.3ms  checkout INFO    payment_call_succeeded   payment_status=200 payment_id=pay_837b9129a5c1 call_latency_ms=81.0
+  +    81.7ms  checkout INFO    request_completed        status=200 outcome=success latency_ms=81.7

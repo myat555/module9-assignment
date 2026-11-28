@@ -1,0 +1,77 @@
+01:05:19.014Z INFO    [payment] trace_id=- event=service_started host=127.0.0.1 port=8002 delay_s=0.0
+01:05:21.937Z INFO    [payment] trace_id=c560f3b2aab647aa9c1029c9c3ba046b event=request_received path=/pay order_id=order-manual amount=49.99 trace_id_propagated=True
+01:05:21.996Z INFO    [payment] trace_id=c560f3b2aab647aa9c1029c9c3ba046b event=payment_approved order_id=order-manual payment_id=pay_837b9129a5c1
+01:05:21.996Z INFO    [payment] trace_id=c560f3b2aab647aa9c1029c9c3ba046b event=request_completed status=200 outcome=approved latency_ms=59.7
+01:05:22.626Z WARNING [payment] trace_id=- event=fault_injection_updated previous_delay_s=0.0 delay_s=0.0
+01:05:22.640Z INFO    [payment] trace_id=0178adad146841d690b94b07c0195be8 event=request_received path=/pay order_id=order-001 amount=43.39 trace_id_propagated=True
+01:05:22.668Z INFO    [payment] trace_id=0178adad146841d690b94b07c0195be8 event=payment_approved order_id=order-001 payment_id=pay_65428b82ffc7
+01:05:22.668Z INFO    [payment] trace_id=0178adad146841d690b94b07c0195be8 event=request_completed status=200 outcome=approved latency_ms=27.8
+01:05:22.682Z INFO    [payment] trace_id=ad09dc6d3fa549509fd212b0665531bb event=request_received path=/pay order_id=order-002 amount=152.86 trace_id_propagated=True
+01:05:22.733Z INFO    [payment] trace_id=ad09dc6d3fa549509fd212b0665531bb event=payment_approved order_id=order-002 payment_id=pay_9395c3449337
+01:05:22.733Z INFO    [payment] trace_id=ad09dc6d3fa549509fd212b0665531bb event=request_completed status=200 outcome=approved latency_ms=51.1
+01:05:22.756Z INFO    [payment] trace_id=00001fefcf1848a091999c166518ead8 event=request_received path=/pay order_id=order-003 amount=37.85 trace_id_propagated=True
+01:05:22.787Z INFO    [payment] trace_id=00001fefcf1848a091999c166518ead8 event=payment_approved order_id=order-003 payment_id=pay_6d7f83bacad9
+01:05:22.788Z INFO    [payment] trace_id=00001fefcf1848a091999c166518ead8 event=request_completed status=200 outcome=approved latency_ms=31.6
+01:05:22.791Z INFO    [payment] trace_id=3fcc6f71232e46dc8a31c6b01cc1b66a event=request_received path=/pay order_id=order-004 amount=172.13 trace_id_propagated=True
+01:05:22.820Z INFO    [payment] trace_id=3fcc6f71232e46dc8a31c6b01cc1b66a event=payment_approved order_id=order-004 payment_id=pay_2c567e650c57
+01:05:22.821Z INFO    [payment] trace_id=3fcc6f71232e46dc8a31c6b01cc1b66a event=request_completed status=200 outcome=approved latency_ms=29.6
+01:05:22.824Z INFO    [payment] trace_id=ffbe6fb4df87446793c083bbfe44c8fc event=request_received path=/pay order_id=order-005 amount=71.49 trace_id_propagated=True
+01:05:22.865Z INFO    [payment] trace_id=ffbe6fb4df87446793c083bbfe44c8fc event=payment_approved order_id=order-005 payment_id=pay_e7da6ace1a16
+01:05:22.865Z INFO    [payment] trace_id=ffbe6fb4df87446793c083bbfe44c8fc event=request_completed status=200 outcome=approved latency_ms=41.7
+01:05:22.880Z WARNING [payment] trace_id=- event=fault_injection_updated previous_delay_s=0.0 delay_s=5.0
+01:05:22.884Z INFO    [payment] trace_id=5c6b882448e64feb8f81d683833abc53 event=request_received path=/pay order_id=order-006 amount=158.11 trace_id_propagated=True
+01:05:22.885Z WARNING [payment] trace_id=5c6b882448e64feb8f81d683833abc53 event=injected_delay delay_s=5.0
+01:05:24.898Z INFO    [payment] trace_id=5d52fd48ab524df8945c12cffe58ae52 event=request_received path=/pay order_id=order-007 amount=143.64 trace_id_propagated=True
+01:05:24.898Z WARNING [payment] trace_id=5d52fd48ab524df8945c12cffe58ae52 event=injected_delay delay_s=5.0
+01:05:26.901Z INFO    [payment] trace_id=eaf6bddb7c88462280294b983932968a event=request_received path=/pay order_id=order-008 amount=52.25 trace_id_propagated=True
+01:05:26.901Z WARNING [payment] trace_id=eaf6bddb7c88462280294b983932968a event=injected_delay delay_s=5.0
+01:05:27.936Z INFO    [payment] trace_id=5c6b882448e64feb8f81d683833abc53 event=payment_approved order_id=order-006 payment_id=pay_895019f1c6ec
+01:05:27.936Z WARNING [payment] trace_id=5c6b882448e64feb8f81d683833abc53 event=client_disconnected note=caller closed the connection before the response was sent
+01:05:27.937Z ERROR   [payment] trace_id=5c6b882448e64feb8f81d683833abc53 event=request_completed status=200 outcome=client_disconnected latency_ms=5052.1
+01:05:28.905Z INFO    [payment] trace_id=8247f019669346c491d39b26a7c3b56e event=request_received path=/pay order_id=order-009 amount=98.69 trace_id_propagated=True
+01:05:28.905Z WARNING [payment] trace_id=8247f019669346c491d39b26a7c3b56e event=injected_delay delay_s=5.0
+01:05:29.930Z INFO    [payment] trace_id=5d52fd48ab524df8945c12cffe58ae52 event=payment_approved order_id=order-007 payment_id=pay_a186b5f5f987
+01:05:29.930Z WARNING [payment] trace_id=5d52fd48ab524df8945c12cffe58ae52 event=client_disconnected note=caller closed the connection before the response was sent
+01:05:29.930Z ERROR   [payment] trace_id=5d52fd48ab524df8945c12cffe58ae52 event=request_completed status=200 outcome=client_disconnected latency_ms=5032.8
+01:05:30.907Z INFO    [payment] trace_id=f524f888a27e49e8a0d53e6136ee8a70 event=request_received path=/pay order_id=order-010 amount=17.68 trace_id_propagated=True
+01:05:30.908Z WARNING [payment] trace_id=f524f888a27e49e8a0d53e6136ee8a70 event=injected_delay delay_s=5.0
+01:05:31.922Z INFO    [payment] trace_id=eaf6bddb7c88462280294b983932968a event=payment_approved order_id=order-008 payment_id=pay_136982a967e2
+01:05:31.923Z WARNING [payment] trace_id=eaf6bddb7c88462280294b983932968a event=client_disconnected note=caller closed the connection before the response was sent
+01:05:31.923Z ERROR   [payment] trace_id=eaf6bddb7c88462280294b983932968a event=request_completed status=200 outcome=client_disconnected latency_ms=5021.9
+01:05:33.959Z INFO    [payment] trace_id=8247f019669346c491d39b26a7c3b56e event=payment_approved order_id=order-009 payment_id=pay_dd0e12c661b8
+01:05:33.959Z WARNING [payment] trace_id=8247f019669346c491d39b26a7c3b56e event=client_disconnected note=caller closed the connection before the response was sent
+01:05:33.959Z ERROR   [payment] trace_id=8247f019669346c491d39b26a7c3b56e event=request_completed status=200 outcome=client_disconnected latency_ms=5054.7
+01:05:35.943Z INFO    [payment] trace_id=f524f888a27e49e8a0d53e6136ee8a70 event=payment_approved order_id=order-010 payment_id=pay_29dad99e4759
+01:05:35.944Z WARNING [payment] trace_id=f524f888a27e49e8a0d53e6136ee8a70 event=client_disconnected note=caller closed the connection before the response was sent
+01:05:35.944Z ERROR   [payment] trace_id=f524f888a27e49e8a0d53e6136ee8a70 event=request_completed status=200 outcome=client_disconnected latency_ms=5036.2
+01:05:37.941Z WARNING [payment] trace_id=- event=fault_injection_updated previous_delay_s=5.0 delay_s=0.0
+01:05:37.944Z INFO    [payment] trace_id=8efed88543cf42b0bc5d07413677c1ad event=request_received path=/pay order_id=order-011 amount=32.97 trace_id_propagated=True
+01:05:37.978Z INFO    [payment] trace_id=8efed88543cf42b0bc5d07413677c1ad event=payment_approved order_id=order-011 payment_id=pay_345f2a72ee08
+01:05:37.979Z INFO    [payment] trace_id=8efed88543cf42b0bc5d07413677c1ad event=request_completed status=200 outcome=approved latency_ms=34.2
+01:05:37.991Z INFO    [payment] trace_id=1c8f1e9a82ba42ee8bc4445089f0aaf7 event=request_received path=/pay order_id=order-012 amount=69.98 trace_id_propagated=True
+01:05:38.026Z INFO    [payment] trace_id=1c8f1e9a82ba42ee8bc4445089f0aaf7 event=payment_approved order_id=order-012 payment_id=pay_0ccf2af6c6d6
+01:05:38.027Z INFO    [payment] trace_id=1c8f1e9a82ba42ee8bc4445089f0aaf7 event=request_completed status=200 outcome=approved latency_ms=35.9
+01:05:38.030Z INFO    [payment] trace_id=0c31738afe67493eabefe203bc3cbbcc event=request_received path=/pay order_id=order-013 amount=75.45 trace_id_propagated=True
+01:05:38.088Z INFO    [payment] trace_id=0c31738afe67493eabefe203bc3cbbcc event=payment_approved order_id=order-013 payment_id=pay_1ae2a1d6aacb
+01:05:38.088Z INFO    [payment] trace_id=0c31738afe67493eabefe203bc3cbbcc event=request_completed status=200 outcome=approved latency_ms=58.6
+01:05:38.092Z INFO    [payment] trace_id=b9426fc222f846f1ba569a1231cef032 event=request_received path=/pay order_id=order-014 amount=97.03 trace_id_propagated=True
+01:05:38.139Z INFO    [payment] trace_id=b9426fc222f846f1ba569a1231cef032 event=payment_approved order_id=order-014 payment_id=pay_853fb0b9d47f
+01:05:38.139Z INFO    [payment] trace_id=b9426fc222f846f1ba569a1231cef032 event=request_completed status=200 outcome=approved latency_ms=46.9
+01:05:38.142Z INFO    [payment] trace_id=99b36ae4981741f5b55a823c49854433 event=request_received path=/pay order_id=order-015 amount=144.44 trace_id_propagated=True
+01:05:38.194Z INFO    [payment] trace_id=99b36ae4981741f5b55a823c49854433 event=payment_approved order_id=order-015 payment_id=pay_aed73ab2c7e3
+01:05:38.194Z INFO    [payment] trace_id=99b36ae4981741f5b55a823c49854433 event=request_completed status=200 outcome=approved latency_ms=52.4
+01:05:38.197Z INFO    [payment] trace_id=8e58d46db695490eb5beb7b32cd4bc83 event=request_received path=/pay order_id=order-016 amount=47.44 trace_id_propagated=True
+01:05:38.239Z INFO    [payment] trace_id=8e58d46db695490eb5beb7b32cd4bc83 event=payment_approved order_id=order-016 payment_id=pay_be78464c1b3b
+01:05:38.240Z INFO    [payment] trace_id=8e58d46db695490eb5beb7b32cd4bc83 event=request_completed status=200 outcome=approved latency_ms=42.5
+01:05:38.243Z INFO    [payment] trace_id=e31de1da46854e8db7268cdbfe9b4d34 event=request_received path=/pay order_id=order-017 amount=100.47 trace_id_propagated=True
+01:05:38.301Z INFO    [payment] trace_id=e31de1da46854e8db7268cdbfe9b4d34 event=payment_approved order_id=order-017 payment_id=pay_b000bff93071
+01:05:38.302Z INFO    [payment] trace_id=e31de1da46854e8db7268cdbfe9b4d34 event=request_completed status=200 outcome=approved latency_ms=59.0
+01:05:38.315Z INFO    [payment] trace_id=41a4e4fe3c5646c780d409b71b22bd9f event=request_received path=/pay order_id=order-018 amount=76.04 trace_id_propagated=True
+01:05:38.366Z INFO    [payment] trace_id=41a4e4fe3c5646c780d409b71b22bd9f event=payment_approved order_id=order-018 payment_id=pay_3134d80b2d62
+01:05:38.366Z INFO    [payment] trace_id=41a4e4fe3c5646c780d409b71b22bd9f event=request_completed status=200 outcome=approved latency_ms=51.0
+01:05:38.369Z INFO    [payment] trace_id=e68659b5b7374198a3c94a0bdd1518b3 event=request_received path=/pay order_id=order-019 amount=189.29 trace_id_propagated=True
+01:05:38.422Z INFO    [payment] trace_id=e68659b5b7374198a3c94a0bdd1518b3 event=payment_approved order_id=order-019 payment_id=pay_cd8594f97798
+01:05:38.422Z INFO    [payment] trace_id=e68659b5b7374198a3c94a0bdd1518b3 event=request_completed status=200 outcome=approved latency_ms=53.1
+01:05:38.425Z INFO    [payment] trace_id=d47bd8aff06146c28e6135998edcce24 event=request_received path=/pay order_id=order-020 amount=127.65 trace_id_propagated=True
+01:05:38.451Z INFO    [payment] trace_id=d47bd8aff06146c28e6135998edcce24 event=payment_approved order_id=order-020 payment_id=pay_41d82fb34203
+01:05:38.452Z INFO    [payment] trace_id=d47bd8aff06146c28e6135998edcce24 event=request_completed status=200 outcome=approved latency_ms=26.3
